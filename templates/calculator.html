@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading calculator-page-title">
+    <a href="{{ url_for('index') }}" class="back-link">← Back to Home</a>
+    <span class="section-badge">Interactive Tool</span>
+    <h2>Finite Differences Calculator</h2>
+    <p>Use the calculator below to solve forward, backward, and central finite difference problems.</p>
+</section>
+
+<section class="{% if result or error %}calculator-split-stage{% else %}calculator-showcase{% endif %}">
+    <div class="calculator-device">
+        <div class="calculator-head">
+            <div>
+                <p class="calc-mini-label">NUMERICAL METHODS</p>
+                <h3>Finite Difference Calculator</h3>
+            </div>
+
+            <div class="solar-display">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="calc-screen">
+            <p class="screen-mode">FINITE DIFFERENCE MODE</p>
+            <div id="screenExpression" class="screen-expression">
+                {{ request.form.get('expression', 'f(x) =') }}
+            </div>
+            <p class="screen-hint">Forward • Backward • Central</p>
+        </div>
+
+        <form method="POST" class="calculator-device-form" id="calculatorForm">
+            <label for="expression">Function \(f(x)\)</label>
+            <input
+                type="text"
+                id="expression"
+                name="expression"
+                placeholder="Example: x^2 + 3*x + 2"
+                value="{{ request.form.get('expression', '') }}"
+                required
+            >
+
+            <div class="calculator-mini-grid">
+                <div>
+                    <label for="x_value">Value of \(x\)</label>
+                    <input
+                        type="number"
+                        step="any"
+                        id="x_value"
+                        name="x_value"
+                        placeholder="Example: 2"
+                        value="{{ request.form.get('x_value', '') }}"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="h_value">Step size \(h\)</label>
+                    <input
+                        type="number"
+                        step="any"
+                        id="h_value"
+                        name="h_value"
+                        placeholder="Example: 0.1"
+                        value="{{ request.form.get('h_value', '') }}"
+                        required
+                    >
+                </div>
+            </div>
+
+            <label for="method">Method</label>
+            <select id="method" name="method" required>
+                <option value="">Select method</option>
+                <option value="forward" {% if request.form.get('method') == 'forward' %}selected{% endif %}>Forward Difference</option>
+                <option value="backward" {% if request.form.get('method') == 'backward' %}selected{% endif %}>Backward Difference</option>
+                <option value="central" {% if request.form.get('method') == 'central' %}selected{% endif %}>Central Difference</option>
+            </select>
+
+            <div class="calculator-keypad">
+                <button type="button" class="calc-key small-key" data-insert="sin(">sin</button>
+                <button type="button" class="calc-key small-key" data-insert="cos(">cos</button>
+                <button type="button" class="calc-key small-key" data-insert="tan(">tan</button>
+                <button type="button" class="calc-key small-key" data-insert="sqrt(">√</button>
+
+                <button type="button" class="calc-key" data-insert="7">7</button>
+                <button type="button" class="calc-key" data-insert="8">8</button>
+                <button type="button" class="calc-key" data-insert="9">9</button>
+                <button type="button" class="calc-key operator-key" data-insert="/">÷</button>
+
+                <button type="button" class="calc-key" data-insert="4">4</button>
+                <button type="button" class="calc-key" data-insert="5">5</button>
+                <button type="button" class="calc-key" data-insert="6">6</button>
+                <button type="button" class="calc-key operator-key" data-insert="*">×</button>
+
+                <button type="button" class="calc-key" data-insert="1">1</button>
+                <button type="button" class="calc-key" data-insert="2">2</button>
+                <button type="button" class="calc-key" data-insert="3">3</button>
+                <button type="button" class="calc-key operator-key" data-insert="-">−</button>
+
+                <button type="button" class="calc-key" data-insert="0">0</button>
+                <button type="button" class="calc-key" data-insert=".">.</button>
+                <button type="button" class="calc-key" data-insert="x">x</button>
+                <button type="button" class="calc-key operator-key" data-insert="+">+</button>
+
+                <button type="button" class="calc-key" data-insert="(">(</button>
+                <button type="button" class="calc-key" data-insert=")">)</button>
+                <button type="button" class="calc-key" data-insert="^">xʸ</button>
+                <button type="button" class="calc-key clear-key" id="clearExpressionBtn">AC</button>
+            </div>
+
+            <div class="calculator-action-row">
+                <button type="reset" class="calc-secondary-btn" id="resetBtn">Reset</button>
+                <button type="submit" class="calc-main-btn">Compute</button>
+            </div>
+        </form>
+    </div>
+
+    {% if error %}
+    <article class="glass-card calculator-side-result">
+        <h3>Error</h3>
+        <div class="error-box">
+            <strong>Error:</strong> {{ error }}
+        </div>
+    </article>
+    {% endif %}
+
+    {% if result %}
+    <article class="glass-card calculator-side-result" id="resultBox">
+        <div class="result-section">
+            <div class="result-meta">
+                <span class="meta-pill">Method: {{ result.method }}</span>
+                <span class="meta-pill">x = {{ result.x_text }}</span>
+                <span class="meta-pill">h = {{ result.h_text }}</span>
+            </div>
+
+            <h3>Step-by-Step Solution</h3>
+
+            <p><strong>Given:</strong></p>
+            <div class="soft-panel">
+                <p>\[
+                    f(x) = {{ result.expression }}
+                \]</p>
+            </div>
+
+            <p><strong>Formula:</strong></p>
+            <div class="soft-panel">
+                <p>\[
+                    {{ result.formula }}
+                \]</p>
+            </div>
+
+            <p><strong>Substitution:</strong></p>
+            <div class="soft-panel">
+                <p>{{ result.substitution }}</p>
+            </div>
+
+            <p><strong>Function Values:</strong></p>
+            <div class="soft-panel">
+                <p>\[
+                    f(x+h) = {{ result.fx_plus_h_text }}
+                \]</p>
+                <p>\[
+                    f(x) = {{ result.fx_text }}
+                \]</p>
+                <p>\[
+                    f(x-h) = {{ result.fx_minus_h_text }}
+                \]</p>
+            </div>
+
+            <p><strong>Computation:</strong></p>
+            <div class="soft-panel">
+                <p>{{ result.computation }}</p>
+                <p>{{ result.simplified }}</p>
+            </div>
+
+            <div class="final-answer-box" id="finalAnswer">
+                <p>\[
+                    \boxed{f'({{ result.x_text }}) \approx {{ result.result_text }}}
+                \]</p>
+            </div>
+
+            <div class="button-row">
+                <button type="button" class="primary-button" onclick="window.print()">Print Result</button>
+                <button type="button" class="secondary-button" id="copyResultBtn">Copy Final Answer</button>
+            </div>
+        </div>
+    </article>
+    {% endif %}
+</section>
+{% endblock %}

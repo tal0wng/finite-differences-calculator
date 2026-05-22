@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <span class="section-badge">Theory</span>
+    <h2>Mathematical Discussion</h2>
+    <p>
+        This section explains finite differences, their formulas, when each method
+        is used, and why they are important in numerical differentiation.
+    </p>
+</section>
+
+<section class="stack-layout">
+    <article class="glass-card">
+        <h3>What are Finite Differences?</h3>
+        <p>
+            Finite differences are numerical techniques used to approximate
+            derivatives using values of a function at nearby points. In calculus,
+            the derivative represents the instantaneous rate of change of a
+            function. However, in many real-world situations, the exact derivative
+            may be difficult to compute or the function may only be known through
+            measured or tabulated data.
+        </p>
+
+        <p>
+            Instead of finding the derivative symbolically, finite difference
+            methods estimate the derivative by comparing function values separated
+            by a small step size \(h\). The smaller the distance between the
+            points, the closer the approximation may be to the actual derivative,
+            although extremely small values of \(h\) may also introduce rounding
+            errors.
+        </p>
+
+        <p>
+            The general idea is to estimate the slope of the function near a
+            selected value of \(x\). This slope is used as an approximation of
+            the derivative \(f'(x)\).
+        </p>
+    </article>
+
+    <article class="glass-card">
+        <h3>Numerical Differentiation</h3>
+        <p>
+            Numerical differentiation is the process of approximating the derivative
+            of a function using numerical values. It is useful when:
+        </p>
+
+        <ul class="clean-list">
+            <li>The exact derivative is difficult or time-consuming to compute.</li>
+            <li>The function is only available as a set of data points.</li>
+            <li>The problem comes from experimental or measured values.</li>
+            <li>A quick approximation of the rate of change is needed.</li>
+        </ul>
+
+        <p>
+            Finite differences are among the most common methods used in numerical
+            differentiation because they are simple, direct, and easy to implement
+            in a computer program.
+        </p>
+    </article>
+
+    <article class="glass-card">
+        <h3>Forward Difference Method</h3>
+        <p>
+            The forward difference method estimates the derivative at \(x\) using
+            the value of the function at \(x\) and the next point \(x+h\). It is
+            called “forward” because it uses a point ahead of the current value.
+        </p>
+
+        <p class="formula-block">\[
+            f'(x) \approx \frac{f(x+h)-f(x)}{h}
+        \]</p>
+
+        <p>
+            In this formula, \(h\) is the step size, \(f(x)\) is the function value
+            at the current point, and \(f(x+h)\) is the function value at the next
+            point.
+        </p>
+
+        <p>
+            This method is useful when values after the selected point are available.
+            For example, if data values are listed from left to right and the next
+            value after \(x\) is known, the forward difference method can be used.
+        </p>
+
+        <p>
+            However, the forward difference method only uses information from one
+            side of \(x\), so it may be less accurate compared to the central
+            difference method.
+        </p>
+    </article>
+
+    <article class="glass-card">
+        <h3>Backward Difference Method</h3>
+        <p>
+            The backward difference method estimates the derivative at \(x\) using
+            the value of the function at \(x\) and the previous point \(x-h\). It
+            is called “backward” because it uses a point behind the current value.
+        </p>
+
+        <p class="formula-block">\[
+            f'(x) \approx \frac{f(x)-f(x-h)}{h}
+        \]</p>
+
+        <p>
+            This method is useful when values before the selected point are available.
+            It is commonly used when the current value and the past value are known,
+            such as in time-based data or tabulated values.
+        </p>
+
+        <p>
+            Similar to the forward difference method, the backward difference method
+            uses values from only one side of the target point. Because of this, it
+            is also usually less accurate than the central difference method when
+            both neighboring values are available.
+        </p>
+    </article>
+
+    <article class="glass-card">
+        <h3>Central Difference Method</h3>
+        <p>
+            The central difference method estimates the derivative at \(x\) using
+            values from both sides of the point: \(x+h\) and \(x-h\). This makes
+            the method more balanced because it considers the behavior of the
+            function before and after the selected point.
+        </p>
+
+        <p class="formula-block">\[
+            f'(x) \approx \frac{f(x+h)-f(x-h)}{2h}
+        \]</p>
+
+        <p>
+            Since the central difference method uses two surrounding points, it
+            often gives a better approximation than the forward and backward
+            difference methods. It is preferred when both neighboring values are
+            available.
+        </p>
+
+        <p>
+            The denominator \(2h\) represents the total distance between the two
+            points \(x-h\) and \(x+h\). The formula approximates the slope between
+            these two surrounding points.
+        </p>
+    </article>
+
+    <article class="glass-card">
+        <h3>Role of the Step Size \(h\)</h3>
+        <p>
+            The step size \(h\) controls how far the neighboring points are from
+            the selected value of \(x\). Choosing a proper value of \(h\) is
+            important because it directly affects the accuracy of the approximation.
+        </p>
+
+        <p>
+            If \(h\) is too large, the approximation may not accurately represent
+            the local behavior of the function near \(x\). If \(h\) is too small,
+            rounding errors may occur because of limited computer precision.
+        </p>
+
+        <p>
+            In many classroom examples, values such as \(h = 0.1\), \(h = 0.01\),
+            or \(h = 1\) are commonly used depending on the problem.
+        </p>
+    </article>
+
+    <article class="glass-card">
+        <h3>Comparison of the Three Methods</h3>
+
+        <div class="soft-panel">
+            <p><strong>Forward Difference:</strong></p>
+            <p>
+                Uses \(f(x+h)\) and \(f(x)\). It is useful when only future or next
+                values are available.
+            </p>
+        </div>
+
+        <div class="soft-panel">
+            <p><strong>Backward Difference:</strong></p>
+            <p>
+                Uses \(f(x)\) and \(f(x-h)\). It is useful when only previous values
+                are available.
+            </p>
+        </div>
+
+        <div class="soft-panel">
+            <p><strong>Central Difference:</strong></p>
+            <p>
+                Uses \(f(x+h)\) and \(f(x-h)\). It is usually more accurate because
+                it uses values from both sides of \(x\).
+            </p>
+        </div>
+    </article>
+
+    <article class="glass-card">
+        <h3>Why This Method is Important</h3>
+        <p>
+            Finite difference methods are important because they allow derivatives
+            to be approximated using simple arithmetic operations. They are widely
+            used in engineering, physics, computer simulations, data analysis, and
+            numerical modeling.
+        </p>
+
+        <p>
+            In this project, the calculator helps users understand not only the
+            final answer but also the complete process. It displays the selected
+            formula, substitutes the values, evaluates the function, and shows the
+            final approximate derivative.
+        </p>
+
+        <p>
+            This makes the application useful as both a calculator and a learning
+            tool for students studying numerical methods.
+        </p>
+    </article>
+</section>
+{% endblock %}

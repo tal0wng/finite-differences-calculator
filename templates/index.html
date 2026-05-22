@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-panel">
+    <div class="hero-left">
+        <span class="section-badge">PIT Project • Numerical Methods</span>
+        <h2 class="hero-title">Finite Differences Calculator</h2>
+        <p class="hero-text">
+            A clean and interactive web application for approximating derivatives
+            using forward, backward, and central finite difference formulas.
+            This project is designed to help students understand how numerical
+            differentiation works through discussion, worked examples, and an
+            interactive calculator with step-by-step solutions.
+        </p>
+
+        <div class="hero-actions">
+            <a class="primary-button" href="{{ url_for('calculator') }}">Open Calculator</a>
+            <a class="secondary-button" href="{{ url_for('discussion') }}">View Discussion</a>
+        </div>
+
+        <div class="method-chips">
+            <span>Forward Difference</span>
+            <span>Backward Difference</span>
+            <span>Central Difference</span>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="showcase-card">
+            <div class="showcase-top-line"></div>
+            <div class="showcase-inner">
+                <h3>Quick Formula View</h3>
+
+                <div class="formula-preview-item">
+                    <span>Forward Difference</span>
+                    <p>\[
+                        f'(x) \approx \frac{f(x+h)-f(x)}{h}
+                    \]</p>
+                </div>
+
+                <div class="formula-preview-item">
+                    <span>Backward Difference</span>
+                    <p>\[
+                        f'(x) \approx \frac{f(x)-f(x-h)}{h}
+                    \]</p>
+                </div>
+
+                <div class="formula-preview-item">
+                    <span>Central Difference</span>
+                    <p>\[
+                        f'(x) \approx \frac{f(x+h)-f(x-h)}{2h}
+                    \]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="info-panel">
+    <div class="info-panel-header">
+        <span class="section-badge">Project Summary</span>
+        <h3>What this web application does</h3>
+    </div>
+
+    <div class="grid-two">
+        <div class="glass-card">
+            <h4>Purpose of the Project</h4>
+            <p>
+                This project focuses on finite difference methods, which are used
+                to approximate derivatives when an exact derivative is difficult
+                to obtain or when only numerical values are available.
+            </p>
+            <p>
+                The application allows users to enter a function, choose a value
+                of \(x\), set a step size \(h\), and select a finite difference
+                method. It then displays the approximate derivative together with
+                the step-by-step solution.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <h4>Main Features</h4>
+            <ul class="clean-list">
+                <li>Mathematical discussion of finite differences</li>
+                <li>Forward, backward, and central difference methods</li>
+                <li>Three complete worked examples</li>
+                <li>Interactive calculator with step-by-step results</li>
+                <li>Safe input handling for mathematical expressions</li>
+                <li>Print-ready result section</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="info-panel">
+    <div class="info-panel-header">
+        <span class="section-badge">Learning Focus</span>
+        <h3>Why finite differences are useful</h3>
+    </div>
+
+    <div class="grid-two">
+        <div class="glass-card">
+            <h4>Numerical Differentiation</h4>
+            <p>
+                In many real problems, the derivative of a function may not be
+                directly available. Finite differences provide a practical way
+                to estimate the rate of change using nearby function values.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <h4>Student-Friendly Output</h4>
+            <p>
+                Instead of showing only the final answer, the calculator presents
+                the formula used, the substituted values, the function evaluations,
+                and the final approximation. This makes the tool useful for both
+                computation and learning.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
